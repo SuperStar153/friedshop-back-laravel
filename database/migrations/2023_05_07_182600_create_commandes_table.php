@@ -13,10 +13,7 @@ return new class extends Migration
     {
         Schema::create('commands', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained();
-            $table->foreignId('product_id')->constrained();
-            $table->smallInteger('quantity');
-            $table->integer('price');
+            $table->string('code')->unique();
             $table->timestamps();
         });
     }
